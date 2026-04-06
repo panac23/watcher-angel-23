@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>angel23.art ✦ 天使二三</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#060410;--pm:#0d0820;--pglow:#2d1b69;
+  --star1:#c8a0ff;--star2:#a070e0;
+  --gold:#c8a060;--goldp:#e8d090;
+  --ws:#f0eaf8;--td:#8070a0;--tm:#b09ac0;
+  --border:rgba(160,112,224,0.2);--gp:rgba(160,80,255,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ws);font-family:'Noto Serif TC',serif;cursor:none;overflow-x:hidden;min-height:100vh}
+#cursor{position:fixed;width:16px;height:16px;border:1px solid var(--star1);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:.15s;mix-blend-mode:screen}
+#cdot{position:fixed;width:4px;height:4px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 80px}
+.topdeco{text-align:center;padding:18px 0 0;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--td);letter-spacing:3px}
+header{text-align:center;padding:32px 0 22px}
+.sitebadge{display:inline-block;border:1px solid var(--border);padding:4px 16px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--td);letter-spacing:4px;margin-bottom:14px;cursor:pointer;transition:color .2s}
+.sitetitle{font-family:'Crimson Text',serif;font-size:clamp(30px,5vw,56px);font-weight:400;color:var(--ws);letter-spacing:6px;cursor:pointer}
+.sitetitle span{color:var(--gold)}
+.sitesub{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--star2);letter-spacing:5px;margin-top:8px}
+.hdiv{display:flex;align-items:center;gap:12px;margin:16px auto;max-width:360px}
+.hdiv::before,.hdiv::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--pglow),transparent)}
+.hdiv span{color:var(--gold)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;margin:0 0 30px;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+nav a{color:var(--gold);text-decoration:none;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:10px 13px;border-right:1px solid var(--border);text-transform:uppercase;transition:all .2s;cursor:pointer;user-select:none}
+nav a:last-child{border-right:none}
+nav a:hover,nav a.active{background:var(--gp);color:var(--goldp)}
+section{display:none}
+section.active{display:block;animation:fadeUp .4s ease both}
+#pg-home{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--pglow),transparent)}
+.sl{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.st{font-family:'Crimson Text',serif;font-size:22px;font-weight:400;color:var(--gold)}
+.editbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 12px;border:1px dashed rgba(160,112,224,0.15);background:rgba(13,8,32,0.3);flex-wrap:wrap}
+.editbar-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;flex:1}
+.ebtn{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:5px 11px;border:1px solid var(--border);color:var(--gold);background:transparent;cursor:pointer;text-transform:uppercase;transition:all .2s;white-space:nowrap}
+.ebtn:hover{border-color:var(--star2);color:var(--goldp)}
+.card{border:1px solid var(--border);padding:22px 26px;background:rgba(13,8,32,0.6);position:relative;margin-bottom:14px}
+.card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,var(--gold),transparent)}
+[contenteditable]{outline:none;transition:background .2s;border-radius:2px}
+[contenteditable]:focus{background:rgba(45,27,105,0.18);padding:2px 4px}
+
+/* ── GALLERY 4x4 無名小站風 ── */
+.gal-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.gal-cats-wrap{margin-bottom:12px}
+.gal-cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.gcpill{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:4px 12px;border:1px solid var(--border);color:var(--gold);cursor:pointer;transition:all .2s;text-transform:uppercase;position:relative}
+.gcpill:hover,.gcpill.active{border-color:var(--goldp);color:var(--goldp);background:rgba(200,160,96,0.1)}
+.gcpill .sub-arrow{font-size:8px;margin-left:4px;opacity:.6}
+.gal-subcat{display:none;flex-wrap:wrap;gap:4px;padding:4px 0 4px 16px}
+.gal-subcat.open{display:flex}
+.gal-subpill{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;padding:3px 8px;border:1px solid rgba(160,112,224,0.15);color:var(--td);cursor:pointer;transition:all .2s;text-transform:uppercase}
+.gal-subpill:hover,.gal-subpill.active{border-color:var(--star2);color:var(--star1)}
+/* 4x4 grid */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:16px}
+.gal-item{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid var(--border);background:var(--pm);cursor:pointer;transition:border-color .2s}
+.gal-item:hover{border-color:var(--star2)}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.gal-item:hover img{opacity:.8}
+.gal-item.cover-item{border-color:var(--gold);border-width:2px}
+.gal-item.cover-item::before{content:'封面';position:absolute;top:4px;left:4px;z-index:2;font-family:'Share Tech Mono',monospace;font-size:8px;background:var(--gold);color:var(--deep);padding:2px 5px;letter-spacing:1px}
+.gal-item.locked-item::after{content:'🔒';position:absolute;top:4px;right:4px;z-index:2;font-size:12px}
+.gal-overlay{position:absolute;inset:0;background:rgba(6,4,16,0.75);display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.gal-item:hover .gal-overlay{display:flex}
+.gal-overlay-btn{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;border:1px solid var(--border);color:var(--ws);background:transparent;cursor:pointer;transition:all .2s}
+.gal-overlay-btn:hover{border-color:var(--gold);color:var(--gold)}
+/* album sections */
+.gal-album{margin-bottom:28px}
+.gal-album-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.gal-album-title{font-family:'Crimson Text',serif;font-size:18px;color:var(--goldp)}
+.gal-album-meta{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--td);letter-spacing:2px}
+.gal-album-lock{font-size:12px;cursor:pointer}
+.upzone{border:1px dashed var(--border);padding:20px;text-align:center;cursor:pointer;transition:border-color .2s;margin-bottom:14px}
+.upzone:hover{border-color:var(--star2)}
+.upzone input{display:none}
+.uplabel{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:4px}
+.uphint{font-size:11px;color:rgba(128,112,160,0.7)}
+
+/* ── JOURNAL ── */
+.jlayout{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:start}
+.jposts{display:flex;flex-direction:column;gap:12px}
+.jpost{border:1px solid var(--border);background:rgba(13,8,32,0.6);padding:18px 22px;cursor:pointer;transition:border-color .25s}
+.jpost:hover{border-color:var(--star2)}
+.jmeta{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.jdate{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px}
+.jcat{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;padding:2px 6px;border:1px solid var(--border);color:var(--gold);text-transform:uppercase}
+.jsubcat{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;padding:2px 6px;border:1px solid rgba(160,112,224,0.15);color:var(--td);text-transform:uppercase}
+.jtitle{font-family:'Crimson Text',serif;font-size:18px;color:var(--goldp);margin-bottom:4px;line-height:1.3}
+.jtzh{font-size:12px;color:var(--td);margin-bottom:7px;font-style:italic}
+.jex{font-size:12px;color:var(--tm);line-height:1.9;margin-bottom:8px}
+.jmore{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.jfull{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--tm);line-height:2.1}
+.jfull.open{display:block}
+.jfull p{margin-bottom:12px}
+.jfull img{max-width:100%;margin:8px 0;border:1px solid var(--border)}
+.jfull video{max-width:100%;margin:8px 0}
+.jfull hr{border:none;border-top:1px solid var(--border);margin:16px 0}
+.jsb{display:flex;flex-direction:column;gap:12px}
+.sw{border:1px solid var(--border);background:rgba(13,8,32,0.5);padding:14px 16px}
+.swt{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.swlist{list-style:none}
+.swlist li{font-size:12px;color:var(--tm);padding:4px 0;border-bottom:1px solid rgba(160,112,224,0.08);cursor:pointer;line-height:1.5}
+.swlist li:hover{color:var(--star1)}
+.swlist li::before{content:'✦ ';color:var(--gold);font-size:8px;opacity:.6}
+.swlist li:last-child{border-bottom:none}
+.cpills{display:flex;flex-wrap:wrap;gap:4px}
+.cp{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;padding:3px 8px;border:1px solid var(--border);color:var(--gold);text-transform:uppercase;cursor:pointer;transition:all .2s}
+.cp:hover,.cp.active{border-color:var(--goldp);color:var(--goldp);background:rgba(200,160,96,0.1)}
+
+/* ── WRITE PAGE 全幅 ── */
+#pg-write{position:fixed;inset:0;z-index:500;background:var(--deep);display:none;flex-direction:column;overflow:hidden}
+#pg-write.active{display:flex}
+.wr-topbar{display:flex;align-items:center;border-bottom:1px solid var(--border);background:rgba(6,4,16,0.96);flex-shrink:0;height:46px}
+.wr-brand{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);padding:0 16px;border-right:1px solid var(--border);height:100%;display:flex;align-items:center;cursor:pointer;transition:background .2s;white-space:nowrap}
+.wr-brand:hover{background:rgba(200,160,96,0.08)}
+.wr-tools{display:flex;align-items:center;flex:1;overflow-x:auto;height:100%}
+.wtb{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;padding:0 11px;height:100%;border-right:1px solid var(--border);color:var(--td);background:transparent;cursor:pointer;transition:all .2s;white-space:nowrap;border-top:none;border-bottom:none;border-left:none}
+.wtb:hover{color:var(--gold);background:rgba(200,160,96,0.06)}
+.wtb.active{color:var(--goldp);background:rgba(200,160,96,0.12)}
+.wtb.pub{color:var(--gold);border:none;border-left:1px solid var(--border);margin-left:auto}
+.wtb.pub:hover{background:rgba(200,160,96,0.15)}
+.wtb-sep{width:1px;background:var(--border);height:24px;margin:0 4px}
+.wr-status{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--td);padding:0 14px;border-left:1px solid var(--border);height:100%;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.wr-sdot{width:5px;height:5px;border-radius:50%;background:var(--td);transition:background .3s;flex-shrink:0}
+.wr-sdot.saved{background:#60a878}.wr-sdot.pub{background:var(--gold)}
+.wr-body{display:flex;flex:1;overflow:hidden}
+.wr-sidebar{width:200px;flex-shrink:0;border-right:1px solid var(--border);background:rgba(6,4,16,0.8);display:flex;flex-direction:column;overflow-y:auto}
+.wrs{padding:12px 14px;border-bottom:1px solid var(--border)}
+.wrst{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.wr-select{width:100%;background:rgba(45,27,105,0.2);border:1px solid var(--border);color:var(--ws);font-family:'Noto Serif TC',serif;font-size:12px;padding:5px 8px;outline:none;cursor:pointer;margin-bottom:6px}
+.wr-select option{background:#0d0820}
+.wr-ti{width:100%;background:rgba(45,27,105,0.2);border:1px solid var(--border);color:var(--ws);font-family:'Noto Serif TC',serif;font-size:12px;padding:5px 8px;outline:none;margin-bottom:6px}
+.wr-ti:focus{border-color:var(--star2)}
+.wr-di{padding:8px 10px;border:1px solid var(--border);background:rgba(13,8,32,0.4);cursor:pointer;transition:border-color .2s;margin-bottom:5px}
+.wr-di:hover{border-color:var(--star2)}
+.wr-di-t{font-size:11px;color:var(--goldp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-di-m{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);letter-spacing:1px;margin-top:2px}
+.wr-tip-li{font-size:10px;color:var(--td);line-height:1.8;list-style:none;padding-left:10px;position:relative}
+.wr-tip-li::before{content:'✦';position:absolute;left:0;font-size:7px;color:var(--gold)}
+.wr-editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.wr-meta{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
+.wr-inp{background:transparent;border:none;color:var(--ws);font-family:'Noto Serif TC',serif;font-size:13px;padding:10px 18px;outline:none;width:100%;border-right:1px solid var(--border)}
+.wr-inp.title{font-family:'Crimson Text',serif;font-size:24px;color:var(--goldp);letter-spacing:2px;flex:1}
+.wr-inp::placeholder{color:rgba(128,112,160,0.4)}
+.wr-strip{display:none;padding:8px 14px;border-bottom:1px solid var(--border);background:rgba(13,8,32,0.4);overflow-x:auto;white-space:nowrap;flex-shrink:0}
+
+/* Rich text editor area */
+.wr-canvas{flex:1;overflow-y:auto;padding:20px 28px;outline:none;font-family:'Noto Serif TC',serif;font-size:15px;line-height:2.1;color:var(--ws)}
+.wr-canvas:empty::before{content:attr(data-placeholder);color:rgba(128,112,160,0.35);pointer-events:none}
+.wr-canvas img{cursor:grab;border:1px solid var(--border);max-width:100%;display:block;margin:8px 0}
+.wr-canvas img.selected{outline:2px solid var(--gold)}
+.wr-canvas figure{position:relative;display:inline-block;max-width:100%}
+.wr-canvas figure figcaption{font-size:11px;color:var(--td);text-align:center;font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-top:4px}
+.wr-canvas .img-wrap{display:inline-block;position:relative;cursor:default}
+.wr-canvas .img-wrap .resize-handle{position:absolute;bottom:0;right:0;width:12px;height:12px;background:var(--gold);cursor:se-resize;opacity:.7}
+.wr-canvas video{max-width:100%;margin:8px 0;border:1px solid var(--border)}
+
+.wr-preview{flex:1;overflow-y:auto;padding:28px 40px;display:none}
+.wr-preview.open{display:block}
+.wr-preview h1{font-family:'Crimson Text',serif;font-size:32px;color:var(--goldp);margin-bottom:6px;letter-spacing:2px}
+.wr-preview h2{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--td);letter-spacing:3px;margin-bottom:24px}
+.wr-preview p{font-size:14px;color:var(--tm);line-height:2.1;margin-bottom:14px}
+.wr-preview hr{border:none;border-top:1px solid var(--border);margin:20px 0}
+.wr-preview img{max-width:100%;margin:8px 0;border:1px solid var(--border)}
+.wr-preview video{max-width:100%;margin:8px 0}
+.wr-footer{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding:7px 18px;background:rgba(6,4,16,0.9);flex-shrink:0}
+.wr-wc{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--td);letter-spacing:2px}
+.wr-hint{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(128,112,160,0.4);letter-spacing:1px}
+
+/* COLOR PICKER */
+.color-picker-wrap{position:absolute;z-index:600;background:var(--pm);border:1px solid var(--border);padding:10px;display:none;flex-wrap:wrap;gap:5px;width:180px}
+.color-picker-wrap.open{display:flex}
+.cpw-swatch{width:20px;height:20px;border-radius:2px;cursor:pointer;border:1px solid rgba(255,255,255,.1);transition:transform .15s}
+.cpw-swatch:hover{transform:scale(1.2)}
+
+/* FONT SIZE */
+.fontsize-select{font-family:'Share Tech Mono',monospace;font-size:9px;background:transparent;border:none;color:var(--td);cursor:pointer;padding:0 4px;outline:none;height:100%}
+.fontsize-select option{background:#0d0820}
+
+/* FONT FAMILY */
+.fontfam-select{font-family:'Share Tech Mono',monospace;font-size:9px;background:transparent;border:none;color:var(--td);cursor:pointer;padding:0 4px;outline:none;height:100%}
+.fontfam-select option{background:#0d0820}
+
+/* MODAL */
+#mbg{position:fixed;inset:0;background:rgba(6,4,16,0.92);z-index:7000;display:none;align-items:center;justify-content:center}
+#mbg.open{display:flex}
+.modal{background:var(--pm);border:1px solid var(--border);padding:22px 26px;width:min(480px,92vw);max-height:82vh;overflow-y:auto;position:relative}
+.modal-title{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.mclose{position:absolute;top:12px;right:14px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--td);cursor:pointer;letter-spacing:2px}
+.mclose:hover{color:var(--star1)}
+.fi,.fta,.fsl{width:100%;background:rgba(45,27,105,0.2);border:1px solid var(--border);color:var(--ws);font-family:'Noto Serif TC',serif;font-size:13px;padding:8px 12px;outline:none;transition:border-color .25s;margin-bottom:10px;resize:none}
+.fi:focus,.fta:focus,.fsl:focus{border-color:var(--star2)}
+.fta{min-height:80px}
+.fsl{cursor:pointer}.fsl option{background:#0d0820}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbtn{background:transparent;border:1px solid var(--star2);color:var(--star1);font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:8px 18px;cursor:pointer;transition:all .25s}
+.fbtn:hover{background:var(--gp)}
+.fbtn.ca{border-color:var(--border);color:var(--td)}
+.fbtn.ca:hover{background:transparent;color:var(--tm)}
+.fbtns{display:flex;gap:8px;margin-top:4px}
+
+/* LIGHTBOX */
+#lb{position:fixed;inset:0;background:rgba(6,4,16,0.97);z-index:8000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#lb.open{display:flex}
+#lb img{max-width:90vw;max-height:80vh;object-fit:contain;border:1px solid var(--border)}
+#lb .lbc{position:absolute;top:16px;right:20px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--td);cursor:pointer;letter-spacing:2px;border:1px solid var(--border);padding:5px 12px}
+#lb .lbc:hover{color:var(--star1)}
+#lb .lbcap{font-size:11px;color:var(--tm);font-family:'Share Tech Mono',monospace;letter-spacing:2px}
+
+/* HOME */
+.hnav{flex:1;padding:10px 4px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--td);text-transform:uppercase;cursor:pointer;border-right:1px solid var(--border);transition:all .2s;background:rgba(13,8,32,0.5)}
+.hnav:last-child{border-right:none}
+.hnav:hover{color:var(--gold);background:rgba(200,160,96,0.08)}
+
+/* COMMISSION */
+.ptypes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.ptype{border:1px solid var(--border);padding:16px;text-align:center;background:rgba(45,27,105,0.2);transition:background .25s}
+.ptype:hover{background:rgba(45,27,105,0.4)}
+.ptlabel{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--td);text-transform:uppercase;margin-bottom:8px}
+.ptprice{font-family:'Crimson Text',serif;font-size:28px;color:var(--gold);line-height:1;margin-bottom:6px}
+.ptdesc{font-size:11px;color:var(--td);line-height:1.6}
+.psteps{border-left:1px solid var(--border);padding-left:14px;margin:16px 0}
+.pstep{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.psn{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px;min-width:22px;padding-top:2px}
+.pst{font-size:13px;color:var(--tm);line-height:1.7}
+.pcta{display:inline-block;border:1px solid var(--gold);padding:10px 26px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-decoration:none;text-transform:uppercase;transition:all .25s}
+.pcta:hover{background:rgba(200,160,96,0.1)}
+
+/* GUESTBOOK */
+.ge{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.gentry{border:1px solid var(--border);padding:13px 17px;background:rgba(13,8,32,0.5)}
+.geh{display:flex;justify-content:space-between;margin-bottom:6px}
+.gen{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--star1)}
+.ged{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--td)}
+.get{font-size:13px;color:var(--tm);line-height:1.8}
+.gform{border:1px solid var(--border);padding:18px 22px;background:rgba(13,8,32,0.5)}
+.gft{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+
+/* FRIENDS */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.fcard{border:1px solid var(--border);padding:14px 10px;text-align:center;background:rgba(13,8,32,0.5);transition:all .25s;text-decoration:none;cursor:pointer;display:block}
+.fcard:hover{border-color:var(--star2);background:var(--gp)}
+.fav{width:34px;height:34px;border-radius:50%;background:var(--pglow);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid var(--border)}
+.fn{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--tm);display:block}
+.fd{font-size:10px;color:var(--td);margin-top:3px;line-height:1.4}
+.fadd{border:1px dashed var(--border);padding:14px 10px;text-align:center;cursor:pointer;transition:border-color .25s}
+.fadd:hover{border-color:var(--gold)}
+.fadd span{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--td);text-transform:uppercase;display:block;margin-top:5px}
+
+/* FOOTER */
+footer{text-align:center;padding:26px 0 16px;border-top:1px solid var(--border)}
+.ft{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--td);line-height:2}
+.fheart{color:var(--gold)}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.blink{animation:twinkle 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.publishing{animation:pulse 1s ease infinite}
+
+@media(max-width:640px){
+  .jlayout{grid-template-columns:1fr}.jsb{order:-1}
+  .ptypes,.frow{grid-template-columns:1fr}
+  nav a{padding:8px 9px;font-size:9px}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .wr-sidebar{width:160px}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="cursor"></div>
+<div id="cdot"></div>
+
+<!-- COLOR PICKER -->
+<div class="color-picker-wrap" id="colorPicker"></div>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <div class="lbc" onclick="closeLB()">✕ close</div>
+  <img id="lb-img" src="" alt="">
+  <div class="lbcap" id="lb-cap"></div>
+</div>
+
+<!-- MODAL -->
+<div id="mbg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mclose" onclick="closeModal()">✕</div>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="topdeco">✦ &nbsp; W A T C H E R &nbsp; A N G E L &nbsp; S W O R D &nbsp; ✦</div>
+
+<header id="main-header">
+  <div class="sitebadge" id="back-home" style="display:none;color:var(--gold)" onclick="goHome()">← home</div>
+  <h1 class="sitetitle" onclick="goHome()">angel<span>23</span>.art</h1>
+  <p class="sitesub">✦ &nbsp; 天 使 二 三 &nbsp; ✦</p>
+  <div class="hdiv" id="home-hdiv"><span>✦</span></div>
+</header>
+
+<nav id="nav" style="display:none">
+  <a onclick="go('pg-about',this)">about</a>
+  <a onclick="go('pg-gallery',this)">gallery</a>
+  <a onclick="go('pg-journal',this)">journal</a>
+  <a onclick="go('pg-commission',this)">commission</a>
+  <a onclick="go('pg-guestbook',this)">guestbook</a>
+  <a onclick="go('pg-friends',this)">friends</a>
+</nav>
+
+<!-- HOME -->
+<section id="pg-home">
+  <div style="position:relative;width:100%;min-height:400px;background:rgba(13,8,32,0.8);border:1px solid var(--border);margin-bottom:0;overflow:hidden;display:flex;align-items:flex-end">
+    <div id="hero-ph" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer" onclick="document.getElementById('hero-up').click()">
+      <input type="file" id="hero-up" accept="image/*" style="display:none" onchange="setHeroPhoto(this)">
+      <div style="font-size:28px;color:var(--border);margin-bottom:8px">◎</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--td);text-transform:uppercase">點擊上傳封面照片</div>
+    </div>
+    <img id="hero-img" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,4,16,0.92) 0%,rgba(6,4,16,0.25) 50%,transparent 100%);pointer-events:none"></div>
+    <div style="position:relative;z-index:1;padding:24px 26px 22px;width:100%">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--td);margin-bottom:8px;text-transform:uppercase">✦ watcher angel sword ✦</div>
+      <h2 style="font-family:'Crimson Text',serif;font-size:clamp(26px,5vw,50px);color:var(--gold);font-weight:400;letter-spacing:4px;line-height:1.1;margin-bottom:8px" contenteditable="true">Pan</h2>
+      <p style="font-size:13px;color:var(--tm);line-height:1.9;max-width:480px" contenteditable="true">massage therapist · visual artist · Brisbane AU<br><span style="font-size:12px;color:var(--td)">身體工作者 · 藝術家 · 用線條療癒</span></p>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <a href="https://www.instagram.com/angel23.art/" target="_blank" style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);border:1px solid var(--gold);padding:5px 14px;text-decoration:none;text-transform:uppercase">instagram ↗</a>
+        <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--td);letter-spacing:2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="document.getElementById('hero-up').click()">← 更換封面</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;border:1px solid var(--border);border-top:none;overflow:hidden">
+    <div class="hnav" onclick="go('pg-about',null)">◎ about</div>
+    <div class="hnav" onclick="go('pg-gallery',null)">❋ gallery</div>
+    <div class="hnav" onclick="go('pg-journal',null)">✦ journal</div>
+    <div class="hnav" onclick="go('pg-commission',null)" style="color:var(--gold)">⚔ commission</div>
+    <div class="hnav" onclick="go('pg-guestbook',null)">✉ guestbook</div>
+    <div class="hnav" onclick="go('pg-friends',null)">✿ friends</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="pg-about">
+  <div class="sh"><span class="sl">✦ 001</span><span class="st">about me</span></div>
+  <div class="editbar"><span class="editbar-label">✦ 點擊文字即可直接編輯</span></div>
+  <div class="card">
+    <div style="font-family:'Crimson Text',serif;font-size:26px;color:var(--goldp);margin-bottom:4px" contenteditable="true">Pan</div>
+    <div style="font-size:11px;color:var(--td);font-family:'Share Tech Mono',monospace;letter-spacing:3px;margin-bottom:14px" contenteditable="true">潘 · angel23 · watcher angel sword</div>
+    <div style="font-size:13px;line-height:2;color:var(--tm)" contenteditable="true">
+      <p>我是一個從台灣來到澳洲的<em style="color:var(--star1);font-style:normal">按摩治療師和藝術家</em>。我用雙手感受別人的身體，也用線條說自己說不出口的話。</p>
+      <p>I'm a massage therapist and artist from Taiwan, living in Brisbane. I paint the space between people — the longing, the confusion, two people trying to find each other across different maps of love.</p>
+    </div>
+    <div style="margin-top:14px">
+      <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 10px;border:1px solid var(--border);color:var(--gold);display:inline-block;margin:3px">Brisbane AU</span>
+      <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 10px;border:1px solid var(--border);color:var(--gold);display:inline-block;margin:3px">Taiwan</span>
+      <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 10px;border:1px solid var(--border);color:var(--gold);display:inline-block;margin:3px">Visual Art</span>
+      <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 10px;border:1px solid var(--border);color:var(--gold);display:inline-block;margin:3px">Cross-cultural Love</span>
+      <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 10px;border:1px solid var(--border);color:var(--gold);display:inline-block;margin:3px">Warrior Couple</span>
+    </div>
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px">✦ 我的照片</div>
+  <div class="gal-grid" id="about-grid" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="upzone" onclick="document.getElementById('about-up').click()">
+    <input type="file" id="about-up" accept="image/*" multiple onchange="handleUp(this,'about-grid','about')">
+    <span class="uplabel">+ 上傳照片</span>
+    <span class="uphint">jpg · png · gif · 支援多張</span>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="pg-gallery">
+  <div class="sh"><span class="sl">✦ 002</span><span class="st">gallery</span></div>
+  <div class="gal-toolbar editbar">
+    <span class="editbar-label">✦ 4×4 相簿 · 點圖放大</span>
+    <button class="ebtn" onclick="openNewAlbum()">+ 新增相簿</button>
+    <button class="ebtn" onclick="openAddCat('gal')">+ 分類</button>
+  </div>
+  <!-- 分類/子分類 -->
+  <div class="gal-cats-wrap">
+    <div class="gal-cat-row" id="gal-cats">
+      <span class="gcpill active" data-cat="all" onclick="filterAlbum('all',this)">all</span>
+    </div>
+  </div>
+  <div id="gal-albums"></div>
+</section>
+
+<!-- WRITE PAGE 全幅 -->
+<section id="pg-write">
+  <div class="wr-topbar">
+    <div class="wr-brand" onclick="leaveWrite()">← angel23.art</div>
+    <div class="wr-tools">
+      <!-- 字型 -->
+      <select class="fontfam-select" id="wr-font" onchange="applyFont(this.value)" title="字型">
+        <option value="'Noto Serif TC',serif">宋體</option>
+        <option value="'Share Tech Mono',monospace">等寬</option>
+        <option value="'Crimson Text',serif">Crimson</option>
+        <option value="Arial,sans-serif">Arial</option>
+        <option value="Georgia,serif">Georgia</option>
+      </select>
+      <!-- 字號 -->
+      <select class="fontsize-select" id="wr-size" onchange="applySize(this.value)" title="字號">
+        <option value="12px">12</option>
+        <option value="14px" selected>14</option>
+        <option value="16px">16</option>
+        <option value="18px">18</option>
+        <option value="20px">20</option>
+        <option value="24px">24</option>
+        <option value="32px">32</option>
+      </select>
+      <div class="wtb-sep"></div>
+      <button class="wtb" onclick="wCmd('bold')" title="粗體"><b>B</b></button>
+      <button class="wtb" onclick="wCmd('italic')" title="斜體"><em>I</em></button>
+      <button class="wtb" onclick="wCmd('underline')" title="底線"><u>U</u></button>
+      <button class="wtb" onclick="wCmd('strikeThrough')" title="刪除線"><s>S</s></button>
+      <div class="wtb-sep"></div>
+      <button class="wtb" onclick="toggleColorPicker(event)" title="文字顏色" style="display:flex;align-items:center;gap:3px">A <span id="color-dot" style="width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block"></span></button>
+      <div class="wtb-sep"></div>
+      <button class="wtb" onclick="wCmd('justifyLeft')" title="靠左">≡L</button>
+      <button class="wtb" onclick="wCmd('justifyCenter')" title="置中">≡C</button>
+      <button class="wtb" onclick="wCmd('justifyRight')" title="靠右">≡R</button>
+      <div class="wtb-sep"></div>
+      <button class="wtb" onclick="document.getElementById('wr-img-up').click()" title="插入圖片">+ 圖片</button>
+      <button class="wtb" onclick="document.getElementById('wr-vid-up').click()" title="插入影片">+ 影片</button>
+      <input type="file" id="wr-img-up" accept="image/*" multiple style="display:none" onchange="wInsertMedia(this,'image')">
+      <input type="file" id="wr-vid-up" accept="video/*" style="display:none" onchange="wInsertMedia(this,'video')">
+      <div class="wtb-sep"></div>
+      <button class="wtb" onclick="wCmd('insertHorizontalRule')" title="分隔線">—</button>
+      <button class="wtb" onclick="wCmd('insertUnorderedList')" title="清單">• 清單</button>
+      <div class="wtb-sep"></div>
+      <button class="wtb" id="wr-prev-btn" onclick="wTogglePreview()">preview</button>
+      <button class="wtb" onclick="wSaveDraft()">save draft</button>
+      <button class="wtb" onclick="wClear()">clear</button>
+      <button class="wtb pub" id="wr-pub-btn" onclick="wPublish()">✦ publish →</button>
+    </div>
+    <div class="wr-status">
+      <div class="wr-sdot" id="wr-sdot"></div>
+      <span id="wr-stext">unsaved</span>
+    </div>
+  </div>
+  <div class="wr-body">
+    <!-- 左側欄 -->
+    <div class="wr-sidebar">
+      <div class="wrs">
+        <div class="wrst">category · 分類</div>
+        <select class="wr-select" id="wr-cat">
+          <option value="healing">healing · 療癒</option>
+          <option value="art">art · 藝術</option>
+          <option value="love">love · 愛</option>
+          <option value="warrior">warrior · 戰士</option>
+          <option value="dream">dream · 夢境</option>
+          <option value="music">music · 音樂</option>
+        </select>
+        <div class="wrst" style="margin-top:6px">sub-category · 子分類</div>
+        <input class="wr-ti" id="wr-subcat" type="text" placeholder="子分類（選填）">
+        <div style="display:flex;gap:4px">
+          <input class="wr-ti" id="wr-newcat-i" type="text" placeholder="新增主分類...">
+          <button onclick="wAddMainCat()" style="font-family:'Share Tech Mono',monospace;font-size:9px;padding:4px 7px;border:1px solid var(--border);color:var(--gold);background:transparent;cursor:pointer;white-space:nowrap">+</button>
+        </div>
+      </div>
+      <div class="wrs">
+        <div class="wrst">lock · 上鎖</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+          <input type="checkbox" id="wr-lock" onchange="wToggleLock(this.checked)" style="cursor:pointer;accent-color:var(--gold);width:13px;height:13px">
+          <label for="wr-lock" style="font-size:11px;color:var(--tm);cursor:pointer">密碼保護</label>
+        </div>
+        <div id="wr-lock-f" style="display:none">
+          <input class="wr-ti" type="password" id="wr-pw" placeholder="設定密碼...">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);letter-spacing:1px;line-height:1.5">訪客需輸入密碼才能閱讀</div>
+        </div>
+      </div>
+      <div class="wrs" style="flex:1;overflow-y:auto">
+        <div class="wrst">drafts · 草稿</div>
+        <div id="wr-drafts"><div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--td)">no drafts yet</div></div>
+      </div>
+      <div class="wrs">
+        <div class="wrst">tips</div>
+        <ul style="list-style:none">
+          <li class="wr-tip-li">選文字後可設顏色/字型</li>
+          <li class="wr-tip-li">圖片可拖拉調整位置</li>
+          <li class="wr-tip-li">拖拉圖片右下角調整尺寸</li>
+          <li class="wr-tip-li">publish → 存到 Supabase</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 編輯區 -->
+    <div class="wr-editor">
+      <div class="wr-meta">
+        <input class="wr-inp title" id="wr-title-en" type="text" placeholder="title in english..." oninput="wSetStatus('unsaved')">
+        <input class="wr-inp" id="wr-title-zh" type="text" placeholder="中文標題（選填）" style="max-width:240px;font-size:13px;color:var(--tm)" oninput="wSetStatus('unsaved')">
+      </div>
+      <div id="wr-strip" class="wr-strip"></div>
+      <div class="wr-canvas" id="wr-canvas" contenteditable="true" data-placeholder="write your entry here... 在這裡寫下你的故事..." oninput="wSetStatus('unsaved');wUpdateCount()"></div>
+      <div class="wr-preview" id="wr-preview">
+        <h1 id="wr-prev-t"></h1>
+        <h2 id="wr-prev-m"></h2>
+        <div id="wr-prev-b"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wr-footer">
+    <span id="wr-lock-badge" style="display:none;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:2px;border:1px solid var(--gold);padding:2px 7px">🔒 locked</span>
+    <span class="wr-wc" id="wr-wc">0 words</span>
+    <span class="wr-hint">✦ 選文字設顏色/字型 · 圖片可拖拉 · publish 發布</span>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="pg-journal">
+  <div class="sh"><span class="sl">✦ 003</span><span class="st">journal 日誌</span></div>
+  <div class="editbar">
+    <span class="editbar-label">✦ 寫下你的旅程</span>
+    <button class="ebtn" onclick="go('pg-write',null)">✦ 新增文章</button>
+    <button class="ebtn" onclick="openAddCat('journal')">+ 分類</button>
+  </div>
+  <!-- journal 分類 -->
+  <div class="gal-cats-wrap">
+    <div class="gal-cat-row" id="j-cats">
+      <span class="gcpill active" data-cat="all" onclick="filterJ('all',this)">all</span>
+      <span class="gcpill" data-cat="healing" onclick="filterJ('healing',this)">healing</span>
+      <span class="gcpill" data-cat="art" onclick="filterJ('art',this)">art</span>
+      <span class="gcpill" data-cat="love" onclick="filterJ('love',this)">love</span>
+      <span class="gcpill" data-cat="warrior" onclick="filterJ('warrior',this)">warrior</span>
+      <span class="gcpill" data-cat="dream" onclick="filterJ('dream',this)">dream</span>
+    </div>
+  </div>
+  <div class="jlayout">
+    <div class="jposts" id="jposts">
+      <div class="jpost" onclick="togglePost(this)">
+        <div class="jmeta"><span class="jdate">2024.04.01</span><span class="jcat">healing</span></div>
+        <div class="jtitle">The map inside me leads nowhere you know</div>
+        <div class="jtzh">我心裡的地圖，你不認識</div>
+        <div class="jex">有些話在中文裡有重量，翻成英文就消失了⋯⋯</div>
+        <div class="jfull"><p>有些話在中文裡有重量，翻成英文就消失了。不是詞彙的問題——是整個感受的結構不一樣。</p><p>我花了很多年試著翻譯自己。後來才明白：有些東西本來就不需要被理解，只需要被看見。</p></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="jmore">read more ↓</span></div>
+      </div>
+      <div class="jpost" onclick="togglePost(this)">
+        <div class="jmeta"><span class="jdate">2024.03.24</span><span class="jcat">warrior</span></div>
+        <div class="jtitle">Two scarred people choosing each other anyway</div>
+        <div class="jtzh">兩個有傷的人，還是選擇了彼此</div>
+        <div class="jex">戰士不是沒有傷的人。戰士是受了傷，還是站起來的人⋯⋯</div>
+        <div class="jfull"><p>戰士不是沒有傷的人。戰士是受了傷，還是站起來的人。跨文化的關係更是如此——兩整個宇宙在學習共存。</p></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="jmore">read more ↓</span></div>
+      </div>
+    </div>
+    <aside class="jsb">
+      <div class="sw">
+        <div class="swt">categories</div>
+        <div class="cpills" id="j-cat-pills">
+          <span class="cp active" onclick="filterJ('all',this)">all</span>
+          <span class="cp" onclick="filterJ('healing',this)">healing</span>
+          <span class="cp" onclick="filterJ('art',this)">art</span>
+          <span class="cp" onclick="filterJ('love',this)">love</span>
+          <span class="cp" onclick="filterJ('warrior',this)">warrior</span>
+          <span class="cp" onclick="filterJ('dream',this)">dream</span>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="swt">recent entries</div>
+        <ul class="swlist" id="jrecent">
+          <li>The map inside me leads nowhere you know</li>
+          <li>Two scarred people choosing each other anyway</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- COMMISSION -->
+<section id="pg-commission">
+  <div class="sh"><span class="sl">✦ 004</span><span class="st">commission</span></div>
+  <div class="editbar"><span class="editbar-label">✦ 點擊文字即可直接編輯</span></div>
+  <div class="card">
+    <div style="font-family:'Crimson Text',serif;font-size:20px;color:var(--goldp);margin-bottom:4px" contenteditable="true">為你們的故事作畫</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--td);margin-bottom:16px" contenteditable="true">digital portrait · 數位人像委託</div>
+    <div class="ptypes">
+      <div class="ptype"><div class="ptlabel">single · 個人</div><div class="ptprice" contenteditable="true">AU$50</div><div class="ptdesc" contenteditable="true">單人肖像 · 數位檔案 · 7–10天交件</div></div>
+      <div class="ptype"><div class="ptlabel">couple · 情侶</div><div class="ptprice" contenteditable="true">AU$80</div><div class="ptdesc" contenteditable="true">情侶雙人 · 數位檔案 + 故事文字 · 10–14天交件</div></div>
+    </div>
+    <div class="psteps">
+      <div class="pstep"><span class="psn">01.</span><span class="pst" contenteditable="true">DM 我，告訴我你們的故事</span></div>
+      <div class="pstep"><span class="psn">02.</span><span class="pst" contenteditable="true">我們對話，感受你們的能量</span></div>
+      <div class="pstep"><span class="psn">03.</span><span class="pst" contenteditable="true">50% 訂金確認後開始創作</span></div>
+      <div class="pstep"><span class="psn">04.</span><span class="pst" contenteditable="true">草稿確認，修改一次，交付高解析度檔</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--td);margin-bottom:14px;line-height:1.8" contenteditable="true">✦ 特別擅長：跨文化情侶 · 戰士情侶 · 療癒中的兩個人</p>
+    <a href="https://www.instagram.com/angel23.art/" class="pcta" target="_blank">DM to commission ↗</a>
+  </div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;margin-top:6px">✦ 作品範例</div>
+  <div class="gal-grid" id="comm-grid" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="upzone" onclick="document.getElementById('comm-up').click()">
+    <input type="file" id="comm-up" accept="image/*" multiple onchange="handleUp(this,'comm-grid','commission')">
+    <span class="uplabel">+ 上傳作品範例</span>
+    <span class="uphint">讓客人看見你的風格</span>
+  </div>
+</section>
+
+<!-- GUESTBOOK -->
+<section id="pg-guestbook">
+  <div class="sh"><span class="sl">✦ 005</span><span class="st">guestbook 留言板</span></div>
+  <div class="ge" id="ge">
+    <div class="gentry"><div class="geh"><span class="gen">✦ visitor_001</span><span class="ged">2024.04</span></div><div class="get">你的畫讓我想起那些說不出口的感覺。謝謝你畫出來。</div></div>
+    <div class="gentry"><div class="geh"><span class="gen">✦ wandering_star</span><span class="ged">2024.04</span></div><div class="get">The warrior couple concept speaks to my soul.</div></div>
+  </div>
+  <div class="gform">
+    <div class="gft">✦ 留下你的話 · leave a message</div>
+    <div class="frow">
+      <input class="fi" id="g-name" type="text" placeholder="name · 名字">
+      <input class="fi" id="g-from" type="text" placeholder="where are you from?">
+    </div>
+    <textarea class="fta" id="g-msg" placeholder="leave a message · 留言..."></textarea>
+    <button class="fbtn" onclick="submitG()">send ✦</button>
+  </div>
+</section>
+
+<!-- FRIENDS -->
+<section id="pg-friends">
+  <div class="sh"><span class="sl">✦ 006</span><span class="st">friends &amp; links</span></div>
+  <div class="editbar"><span class="editbar-label">✦ 交換友站連結</span><button class="ebtn" onclick="openAddFriend()">+ 新增好友</button></div>
+  <div class="fgrid" id="fgrid">
+    <a href="https://www.instagram.com/angel23.art/" class="fcard" target="_blank"><div class="fav">✦</div><span class="fn">angel23.art</span><div class="fd">Instagram</div></a>
+    <div class="fadd" onclick="openAddFriend()"><div style="color:var(--td);font-size:20px">+</div><span>add friend</span></div>
+  </div>
+</section>
+
+<footer><div class="ft"><span class="blink">✦</span> &nbsp; angel23.art &nbsp; <span class="blink">✦</span><br>made with <span class="fheart">♡</span> in Brisbane &nbsp;·&nbsp; 天使二三<br>watcher angel sword · healing through art</div></footer>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// SUPABASE
+// ═══════════════════════════════════
+const SB_URL='https://lmuxdnnqnnrkijspzjla.supabase.co';
+const SB_KEY='sb_publishable_btu-S_CuWa-lGG049hODJg_PXTP6Mdh';
+const SB_BUCKET='angel23';
+
+async function sbUpload(file,folder){
+  const ext=file.name.split('.').pop();
+  const fname=`${folder}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+  const r=await fetch(`${SB_URL}/storage/v1/object/${SB_BUCKET}/${fname}`,{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':file.type,'x-upsert':'true'},
+    body:file
+  });
+  if(!r.ok)return null;
+  return`${SB_URL}/storage/v1/object/public/${SB_BUCKET}/${fname}`;
+}
+async function sbQ(table,filter=''){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}${filter}`,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+  return r.json();
+}
+async function sbPost(table,data){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(data)});
+  return r.json();
+}
+async function sbPatch(table,id,data){
+  await fetch(`${SB_URL}/rest/v1/${table}?id=eq.${id}`,{method:'PATCH',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(data)});
+}
+async function sbDel(table,id){
+  await fetch(`${SB_URL}/rest/v1/${table}?id=eq.${id}`,{method:'DELETE',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+}
+
+// ═══════════════════════════════════
+// NAV
+// ═══════════════════════════════════
+function go(id,el){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.remove('active'));
+  const t=document.getElementById(id);
+  if(t)t.classList.add('active');
+  const isHome=id==='pg-home',isWrite=id==='pg-write';
+  if(!isHome&&!isWrite){
+    const pm={'pg-about':0,'pg-gallery':1,'pg-journal':2,'pg-commission':3,'pg-guestbook':4,'pg-friends':5};
+    const nl=document.querySelectorAll('#nav a');
+    const idx=pm[id];
+    if(idx!==undefined&&nl[idx])nl[idx].classList.add('active');
+  }
+  const h=document.getElementById('main-header'),n=document.getElementById('nav');
+  const bh=document.getElementById('back-home'),hd=document.getElementById('home-hdiv');
+  const td=document.querySelector('.topdeco');
+  if(isWrite){h.style.display='none';n.style.display='none';bh.style.display='none';if(td)td.style.display='none';}
+  else{h.style.display='';if(td)td.style.display='';bh.style.display=isHome?'none':'inline-block';n.style.display=isHome?'none':'flex';hd.style.display=isHome?'flex':'none';}
+  window.scrollTo(0,0);
+}
+function goHome(){go('pg-home',null);}
+goHome();
+
+// ═══════════════════════════════════
+// CURSOR + STARS
+// ═══════════════════════════════════
+const cur=document.getElementById('cursor'),dot=document.getElementById('cdot');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';});
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');
+let stars=[],meteors=[];
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}
+rsz();addEventListener('resize',()=>{rsz();initS();});
+function initS(){stars=[];for(let i=0;i<200;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+.2,a:Math.random(),sp:Math.random()*.008+.002,ph:Math.random()*Math.PI*2});}
+initS();
+setInterval(()=>meteors.push({x:Math.random()*cv.width+200,y:Math.random()*cv.height*.4,len:Math.random()*120+60,sp:Math.random()*6+4,a:1,dc:Math.random()*.015+.008}),3500);
+function draw(t){cx.clearRect(0,0,cv.width,cv.height);stars.forEach(s=>{s.a=.3+.7*(.5+.5*Math.sin(t*s.sp+s.ph));cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle=`rgba(200,160,255,${s.a})`;cx.fill();});meteors=meteors.filter(m=>m.a>0);meteors.forEach(m=>{cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(m.x+m.len,m.y-m.len*.4);const g=cx.createLinearGradient(m.x,m.y,m.x+m.len,m.y-m.len*.4);g.addColorStop(0,`rgba(200,160,255,${m.a})`);g.addColorStop(1,'rgba(200,160,255,0)');cx.strokeStyle=g;cx.lineWidth=1.5;cx.stroke();m.x-=m.sp;m.y+=m.sp*.4;m.a-=m.dc;});requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+
+// ═══════════════════════════════════
+// LIGHTBOX + MODAL
+// ═══════════════════════════════════
+function openLB(src,cap){document.getElementById('lb-img').src=src;document.getElementById('lb-cap').textContent=cap||'';document.getElementById('lb').classList.add('open');}
+function closeLB(){document.getElementById('lb').classList.remove('open');}
+document.getElementById('lb').addEventListener('click',e=>{if(e.target===e.currentTarget)closeLB();});
+function openModal(html){document.getElementById('mc').innerHTML=html;document.getElementById('mbg').classList.add('open');}
+function closeModal(){document.getElementById('mbg').classList.remove('open');}
+
+// ═══════════════════════════════════
+// HERO PHOTO
+// ═══════════════════════════════════
+async function setHeroPhoto(input){
+  if(!input.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{document.getElementById('hero-img').src=e.target.result;document.getElementById('hero-img').style.display='block';document.getElementById('hero-ph').style.display='none';};
+  r.readAsDataURL(input.files[0]);
+  const url=await sbUpload(input.files[0],'hero');
+  if(url){await sbPost('site_settings',{key:'hero_url',value:url});localStorage.setItem('hero_url',url);}
+}
+async function loadHero(){
+  const cached=localStorage.getItem('hero_url');
+  if(cached){applyHero(cached);return;}
+  const data=await sbQ('site_settings','?key=eq.hero_url&order=id.desc&limit=1');
+  if(Array.isArray(data)&&data[0])applyHero(data[0].value);
+}
+function applyHero(url){if(!url)return;const img=document.getElementById('hero-img');img.src=url;img.style.display='block';document.getElementById('hero-ph').style.display='none';}
+
+// ═══════════════════════════════════
+// PHOTO UPLOAD (generic, local preview)
+// ═══════════════════════════════════
+async function handleUp(input,gridId,folder){
+  const grid=document.getElementById(gridId);
+  for(const file of Array.from(input.files)){
+    const item=document.createElement('div');item.className='gal-item';
+    item.innerHTML=`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td)">上傳中...</div>`;
+    grid.appendChild(item);
+    const url=await sbUpload(file,folder||'misc');
+    if(url){
+      await sbPost('media',{folder:folder||'misc',url,name:file.name});
+      item.innerHTML=`<img src="${url}" alt="${file.name}" onclick="openLB('${url}','${file.name}')"><div class="gal-overlay"><button class="gal-overlay-btn" onclick="openLB('${url}','${file.name}')">查看</button><button class="gal-overlay-btn" onclick="removeItem('${url}',this.closest('.gal-item'))">刪除</button></div>`;
+    } else {
+      const fr=new FileReader();fr.onload=e=>{item.innerHTML=`<img src="${e.target.result}" alt="${file.name}" onclick="openLB('${e.target.result}','${file.name}')"><div class="gal-overlay"><button class="gal-overlay-btn" onclick="openLB(this.closest('.gal-item').querySelector('img').src,'')">查看</button><button class="gal-overlay-btn" onclick="this.closest('.gal-item').remove()">刪除</button></div>`;};fr.readAsDataURL(file);
+    }
+  }
+  input.value='';
+}
+async function removeItem(url,el){if(!confirm('刪除這張圖片？'))return;el.remove();const d=await sbQ('media',`?url=eq.${encodeURIComponent(url)}`);if(Array.isArray(d)&&d[0])sbDel('media',d[0].id);}
+async function loadMedia(folder,gridId){
+  const grid=document.getElementById(gridId);if(!grid)return;
+  const data=await sbQ('media',`?folder=eq.${folder}&order=id.asc`);
+  if(!Array.isArray(data))return;
+  data.forEach(m=>{const item=document.createElement('div');item.className='gal-item';item.innerHTML=`<img src="${m.url}" alt="${m.name||''}" onclick="openLB('${m.url}','${m.name||''}')"><div class="gal-overlay"><button class="gal-overlay-btn" onclick="openLB('${m.url}','${m.name||''}')">查看</button><button class="gal-overlay-btn" onclick="removeItem('${m.url}',this.closest('.gal-item'))">刪除</button></div>`;grid.appendChild(item);});
+}
+
+// ═══════════════════════════════════
+// GALLERY — 4x4 相簿 with 分類/子分類/上鎖/封面
+// ═══════════════════════════════════
+let galAlbums=[];
+let galCats={};// {main:[sub,...]}
+
+function openNewAlbum(){
+  openModal(`<div class="modal-title">✦ 新增相簿 new album</div>
+  <input class="fi" id="al-name" type="text" placeholder="相簿名稱">
+  <input class="fi" id="al-cat" type="text" placeholder="主分類（如 warrior）">
+  <input class="fi" id="al-subcat" type="text" placeholder="子分類（選填）">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+    <input type="checkbox" id="al-lock" style="accent-color:var(--gold);width:13px;height:13px;cursor:pointer">
+    <label for="al-lock" style="font-size:12px;color:var(--tm);cursor:pointer">上鎖相簿</label>
+  </div>
+  <div id="al-pw-wrap" style="display:none"><input class="fi" id="al-pw" type="password" placeholder="相簿密碼"></div>
+  <div class="fbtns"><button class="fbtn" onclick="createAlbum()">create ✦</button><button class="fbtn ca" onclick="closeModal()">cancel</button></div>
+  <script>document.getElementById('al-lock').onchange=function(){document.getElementById('al-pw-wrap').style.display=this.checked?'block':'none'};<\/script>`);
+}
+
+async function createAlbum(){
+  const name=document.getElementById('al-name').value.trim();
+  const cat=document.getElementById('al-cat').value.trim()||'uncategorized';
+  const subcat=document.getElementById('al-subcat').value.trim();
+  const locked=document.getElementById('al-lock').checked;
+  const pw=locked?document.getElementById('al-pw').value.trim():'';
+  if(!name)return;
+  const album={name,category:cat,subcategory:subcat,is_locked:locked,password:pw,cover_url:'',created_at:new Date().toISOString()};
+  const res=await sbPost('albums',album);
+  if(Array.isArray(res)&&res[0])renderAlbum(res[0]);
+  // update cats
+  addGalCat(cat,subcat);
+  closeModal();
+}
+
+function renderAlbum(album){
+  const container=document.getElementById('gal-albums');
+  const div=document.createElement('div');
+  div.className='gal-album';div.dataset.id=album.id;div.dataset.cat=album.category||'all';div.dataset.subcat=album.subcategory||'';
+  const lockIcon=album.is_locked?`<span class="gal-album-lock" onclick="unlockAlbum(${album.id},this)" title="點擊解鎖">🔒</span>`:'';
+  const uid=`al-grid-${album.id}`;
+  const uid2=`al-up-${album.id}`;
+  div.innerHTML=`
+    <div class="gal-album-header">
+      <div class="gal-album-title">${album.name}</div>
+      <div class="gal-album-meta">${album.category||''}${album.subcategory?' · '+album.subcategory:''}</div>
+      ${lockIcon}
+      <button onclick="deleteAlbum(${album.id},this.closest('.gal-album'))" style="margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);background:transparent;border:none;cursor:pointer;letter-spacing:1px">✕ 刪除</button>
+    </div>
+    <div class="gal-grid" id="${uid}"></div>
+    <div class="upzone" onclick="document.getElementById('${uid2}').click()" style="padding:12px;margin-bottom:8px">
+      <input type="file" id="${uid2}" accept="image/*" multiple style="display:none" onchange="handleAlbumUp(this,${album.id},'${uid}')">
+      <span class="uplabel" style="font-size:9px">+ 上傳到「${album.name}」</span>
+    </div>`;
+  container.appendChild(div);
+  if(album.is_locked){
+    const grid=document.getElementById(uid);
+    grid.innerHTML=`<div style="grid-column:1/-1;padding:16px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--td);letter-spacing:2px">🔒 上鎖相簿 · 點擊鎖頭解鎖</div>`;
+  } else {
+    loadAlbumPhotos(album.id,uid,album.cover_url);
+  }
+}
+
+async function unlockAlbum(id,el){
+  const pw=prompt('請輸入相簿密碼：');
+  if(!pw)return;
+  const data=await sbQ('albums',`?id=eq.${id}`);
+  if(Array.isArray(data)&&data[0]&&data[0].password===pw){
+    el.remove();
+    const albumDiv=document.querySelector(`.gal-album[data-id="${id}"]`);
+    const uid=`al-grid-${id}`;
+    const grid=document.getElementById(uid);
+    grid.innerHTML='';
+    loadAlbumPhotos(id,uid,data[0].cover_url||'');
+  } else alert('密碼錯誤');
+}
+
+async function handleAlbumUp(input,albumId,gridId){
+  const grid=document.getElementById(gridId);
+  const albumData=await sbQ('albums',`?id=eq.${albumId}`);
+  const album=Array.isArray(albumData)&&albumData[0]?albumData[0]:{};
+  for(const file of Array.from(input.files)){
+    const item=document.createElement('div');item.className='gal-item';
+    item.innerHTML=`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--td);font-family:'Share Tech Mono',monospace">上傳中...</div>`;
+    grid.appendChild(item);
+    const url=await sbUpload(file,`albums/${albumId}`);
+    if(url){
+      const res=await sbPost('album_photos',{album_id:albumId,url,name:file.name});
+      const pid=Array.isArray(res)&&res[0]?res[0].id:0;
+      const isCover=!album.cover_url;
+      if(isCover){await sbPatch('albums',albumId,{cover_url:url});album.cover_url=url;item.classList.add('cover-item');}
+      item.innerHTML=buildPhotoItem(url,pid,albumId,album.cover_url===url);
+    } else {
+      const fr=new FileReader();fr.onload=e=>{item.innerHTML=`<img src="${e.target.result}" onclick="openLB('${e.target.result}','')"><div class="gal-overlay"><button class="gal-overlay-btn" onclick="openLB(this.closest('.gal-item').querySelector('img').src,'')">查看</button><button class="gal-overlay-btn" onclick="this.closest('.gal-item').remove()">刪除</button></div>`;};fr.readAsDataURL(file);
+    }
+  }
+  input.value='';
+}
+
+function buildPhotoItem(url,pid,albumId,isCover){
+  return`<img src="${url}" onclick="openLB('${url}','')">
+    <div class="gal-overlay">
+      <button class="gal-overlay-btn" onclick="openLB('${url}','')">查看</button>
+      <button class="gal-overlay-btn" onclick="setCover(${albumId},'${url}',this.closest('.gal-item'))">設封面</button>
+      <button class="gal-overlay-btn" onclick="deletePhoto(${pid},'${url}',this.closest('.gal-item'))">刪除</button>
+    </div>`;
+}
+
+async function setCover(albumId,url,el){
+  await sbPatch('albums',albumId,{cover_url:url});
+  const albumDiv=el.closest('.gal-album');
+  albumDiv.querySelectorAll('.gal-item').forEach(i=>i.classList.remove('cover-item'));
+  el.classList.add('cover-item');
+}
+async function deletePhoto(pid,url,el){if(!confirm('刪除這張照片？'))return;await sbDel('album_photos',pid);el.remove();}
+async function deleteAlbum(id,el){if(!confirm('刪除整個相簿？'))return;await sbDel('albums',id);el.remove();}
+
+async function loadAlbumPhotos(albumId,gridId,coverUrl){
+  const grid=document.getElementById(gridId);if(!grid)return;
+  const data=await sbQ('album_photos',`?album_id=eq.${albumId}&order=id.asc`);
+  if(!Array.isArray(data))return;
+  data.forEach(p=>{const item=document.createElement('div');item.className='gal-item';if(p.url===coverUrl)item.classList.add('cover-item');item.innerHTML=buildPhotoItem(p.url,p.id,albumId,p.url===coverUrl);grid.appendChild(item);});
+}
+
+async function loadAllAlbums(){
+  const data=await sbQ('albums','?order=id.asc');
+  if(!Array.isArray(data))return;
+  data.forEach(a=>{renderAlbum(a);addGalCat(a.category,a.subcategory);});
+}
+
+function addGalCat(cat,subcat){
+  if(!cat)return;
+  if(!galCats[cat])galCats[cat]=[];
+  const catsEl=document.getElementById('gal-cats');
+  // 加主分類 pill
+  if(!catsEl.querySelector(`[data-cat="${cat}"]`)){
+    const pill=document.createElement('span');pill.className='gcpill';pill.dataset.cat=cat;pill.textContent=cat;
+    pill.onclick=function(){filterAlbum(cat,this);};
+    catsEl.appendChild(pill);
+    // 子分類容器
+    const sub=document.createElement('div');sub.className='gal-subcat';sub.id=`gal-sub-${cat}`;
+    catsEl.after(sub);
+  }
+  if(subcat&&!galCats[cat].includes(subcat)){
+    galCats[cat].push(subcat);
+    const subEl=document.getElementById(`gal-sub-${cat}`);
+    if(subEl){const p=document.createElement('span');p.className='gal-subpill';p.dataset.cat=cat;p.dataset.sub=subcat;p.textContent=subcat;p.onclick=function(){filterAlbumSub(cat,subcat,this);};subEl.appendChild(p);}
+  }
+}
+
+function filterAlbum(cat,el){
+  document.querySelectorAll('.gcpill,.gal-subpill').forEach(p=>p.classList.remove('active'));
+  if(el)el.classList.add('active');
+  // show/hide subcats
+  document.querySelectorAll('.gal-subcat').forEach(s=>s.classList.remove('open'));
+  if(cat!=='all'){const sub=document.getElementById(`gal-sub-${cat}`);if(sub)sub.classList.add('open');}
+  document.querySelectorAll('.gal-album').forEach(a=>{a.style.display=(cat==='all'||a.dataset.cat===cat)?'block':'none';});
+}
+function filterAlbumSub(cat,sub,el){
+  document.querySelectorAll('.gal-subpill').forEach(p=>p.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.gal-album').forEach(a=>{a.style.display=(a.dataset.cat===cat&&a.dataset.subcat===sub)?'block':'none';});
+}
+
+function openAddCat(type){
+  openModal(`<div class="modal-title">✦ 新增分類 add category</div>
+  <input class="fi" id="nc-main" type="text" placeholder="主分類名稱">
+  <input class="fi" id="nc-sub" type="text" placeholder="子分類（選填）">
+  <div class="fbtns"><button class="fbtn" onclick="confirmAddCat('${type}')">add ✦</button><button class="fbtn ca" onclick="closeModal()">cancel</button></div>`);
+}
+function confirmAddCat(type){
+  const main=document.getElementById('nc-main').value.trim();
+  const sub=document.getElementById('nc-sub').value.trim();
+  if(!main)return;
+  if(type==='gal')addGalCat(main,sub);
+  else if(type==='journal')addJournalCat(main,sub);
+  closeModal();
+}
+
+// ═══════════════════════════════════
+// JOURNAL
+// ═══════════════════════════════════
+function togglePost(el){const f=el.querySelector('.jfull'),m=el.querySelector('.jmore');if(!f)return;f.classList.toggle('open');m.textContent=f.classList.contains('open')?'close ↑':'read more ↓';}
+
+function addJournalCat(main,sub){
+  const cats=document.getElementById('j-cats');
+  if(!cats.querySelector(`[data-cat="${main}"]`)){
+    const p=document.createElement('span');p.className='gcpill';p.dataset.cat=main;p.textContent=main;p.onclick=function(){filterJ(main,this);};cats.appendChild(p);
+    // pills sidebar
+    const cp=document.createElement('span');cp.className='cp';cp.textContent=main;cp.onclick=function(){filterJ(main,this);};document.getElementById('j-cat-pills').appendChild(cp);
+  }
+}
+
+function filterJ(cat,el){
+  document.querySelectorAll('#j-cats .gcpill,#j-cat-pills .cp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll(`[data-cat="${cat}"]`).forEach(p=>p.classList.add('active'));
+  document.querySelectorAll('.jpost').forEach(p=>{const c=p.querySelector('.jcat');p.style.display=(cat==='all'||c&&c.textContent===cat)?'block':'none';});
+}
+
+function renderPost(p){
+  const el=document.createElement('div');el.className='jpost';el.dataset.id=p.id;
+  const isLocked=p.is_locked&&p.password;
+  el.setAttribute('onclick',isLocked?`jUnlock(this,${JSON.stringify(p.password)})`:'togglePost(this)');
+  const ds=p.created_at?p.created_at.slice(0,10).replace(/-/g,'.'):'';
+  const bodyHtml=isLocked?'':renderPostBody(p.body||'');
+  el.innerHTML=`
+    <div class="jmeta"><span class="jdate">${ds}</span><span class="jcat">${p.category||''}</span>${p.subcategory?`<span class="jsubcat">${p.subcategory}</span>`:''} ${isLocked?'🔒':''}</div>
+    <div class="jtitle">${p.title_en||''}${isLocked?' 🔒':''}</div>
+    ${p.title_zh?`<div class="jtzh">${p.title_zh}</div>`:''}
+    <div class="jex">${isLocked?'✦ 此文章已上鎖，點擊輸入密碼':(p.body||'').replace(/<[^>]+>/g,'').substring(0,100)+'⋯'}</div>
+    <div class="jfull">${bodyHtml}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <span class="jmore">${isLocked?'🔒 unlock ↓':'read more ↓'}</span>
+      <span onclick="event.stopPropagation();deletePost(${p.id},this.closest('.jpost'))" style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);cursor:pointer;letter-spacing:1px">✕ delete</span>
+    </div>`;
+  return el;
+}
+function renderPostBody(body){
+  if(!body)return'';
+  // body is HTML from contenteditable
+  return body;
+}
+function jUnlock(el,pw){
+  const f=el.querySelector('.jfull'),m=el.querySelector('.jmore');
+  if(f.classList.contains('open')){f.classList.remove('open');m.textContent='🔒 unlock ↓';return;}
+  const input=prompt('請輸入密碼：');
+  if(input===null)return;
+  if(input===pw){f.classList.add('open');m.textContent='close ↑';}else alert('密碼錯誤');
+}
+async function loadJournal(){
+  const posts=document.getElementById('jposts');
+  [...posts.querySelectorAll('.jpost[data-id]')].forEach(e=>e.remove());
+  const data=await sbQ('journal','?order=created_at.desc');
+  if(!Array.isArray(data))return;
+  data.forEach(p=>posts.insertBefore(renderPost(p),posts.firstChild));
+  // update recent
+  const recent=document.getElementById('jrecent');recent.innerHTML='';
+  data.slice(0,5).forEach(p=>{const li=document.createElement('li');li.textContent=p.title_en||'';recent.appendChild(li);});
+}
+async function deletePost(id,el){if(!confirm('刪除這篇文章？'))return;await sbDel('journal',id);el.remove();}
+
+// ═══════════════════════════════════
+// WRITE PAGE — Rich Text Editor
+// ═══════════════════════════════════
+let wDrafts=JSON.parse(localStorage.getItem('a23_drafts')||'[]');
+let wPreviewOpen=false;
+let wSelectedColor='#c8a060';
+
+function leaveWrite(){go('pg-journal',document.querySelector('#nav a:nth-child(3)'));}
+function wSetStatus(s){const d=document.getElementById('wr-sdot'),t=document.getElementById('wr-stext');if(!d)return;d.className='wr-sdot '+(s==='saved'||s==='pub'?s:'');t.textContent=s==='saved'?'draft saved':s==='pub'?'published ✦':'unsaved';}
+function wUpdateCount(){const c=document.getElementById('wr-canvas');const txt=c?c.innerText||c.textContent:'';const w=txt.trim()?txt.trim().split(/\s+/).length:0;document.getElementById('wr-wc').textContent=w+' words';}
+function wCmd(cmd,val){document.getElementById('wr-canvas').focus();document.execCommand(cmd,false,val||null);wSetStatus('unsaved');}
+function applyFont(f){document.getElementById('wr-canvas').focus();document.execCommand('fontName',false,f);}
+function applySize(s){document.getElementById('wr-canvas').focus();const sel=window.getSelection();if(sel&&sel.rangeCount){const range=sel.getRangeAt(0);const span=document.createElement('span');span.style.fontSize=s;range.surroundContents(span);}wSetStatus('unsaved');}
+
+// Color picker
+const COLORS=['#c8a060','#e8d090','#f0eaf8','#c8a0ff','#a070e0','#60a878','#e06060','#6090e0','#ffffff','#b09ac0','#8070a0','#2d1b69','#060410','#ff9966','#66ccff','#ffcc66','#cc66ff','#66ffcc'];
+function toggleColorPicker(e){
+  const cp=document.getElementById('colorPicker');
+  if(cp.classList.contains('open')){cp.classList.remove('open');return;}
+  if(!cp.innerHTML){cp.innerHTML=COLORS.map(c=>`<div class="cpw-swatch" style="background:${c}" onclick="applyColor('${c}')" title="${c}"></div>`).join('');}
+  cp.style.left=e.clientX+'px';cp.style.top=(e.clientY+24)+'px';cp.classList.add('open');
+  e.stopPropagation();
+}
+document.addEventListener('click',()=>document.getElementById('colorPicker').classList.remove('open'));
+function applyColor(c){wSelectedColor=c;document.getElementById('color-dot').style.background=c;document.getElementById('wr-canvas').focus();document.execCommand('foreColor',false,c);document.getElementById('colorPicker').classList.remove('open');}
+
+// Toggle lock
+function wToggleLock(on){document.getElementById('wr-lock-f').style.display=on?'block':'none';document.getElementById('wr-lock-badge').style.display=on?'inline-block':'none';}
+
+// Add main category to write selector
+function wAddMainCat(){
+  const val=document.getElementById('wr-newcat-i').value.trim();if(!val)return;
+  const sel=document.getElementById('wr-cat');const opt=document.createElement('option');opt.value=val.toLowerCase().replace(/\s+/g,'-');opt.textContent=val;sel.appendChild(opt);sel.value=opt.value;
+  document.getElementById('wr-newcat-i').value='';
+  addJournalCat(val,'');
+}
+
+// Insert media into canvas
+async function wInsertMedia(input,type){
+  const canvas=document.getElementById('wr-canvas');canvas.focus();
+  for(const file of Array.from(input.files)){
+    if(type==='image'){
+      const url=await sbUpload(file,'journal-media');
+      const imgUrl=url||(await new Promise(res=>{const fr=new FileReader();fr.onload=e=>res(e.target.result);fr.readAsDataURL(file);}));
+      const wrap=document.createElement('div');wrap.style.cssText='position:relative;display:inline-block;max-width:100%;margin:8px 0;cursor:move;';
+      const img=document.createElement('img');img.src=imgUrl;img.style.cssText='max-width:100%;min-width:80px;min-height:60px;border:1px solid var(--border);display:block;';
+      const handle=document.createElement('div');handle.style.cssText='position:absolute;bottom:0;right:0;width:14px;height:14px;background:var(--gold);cursor:se-resize;opacity:.8;';
+      wrap.appendChild(img);wrap.appendChild(handle);
+      // drag to move
+      wrap.draggable=true;
+      wrap.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','img-wrap');window._dragWrap=wrap;});
+      canvas.addEventListener('dragover',e=>e.preventDefault());
+      canvas.addEventListener('drop',e=>{e.preventDefault();if(window._dragWrap&&canvas.contains(window._dragWrap)){const r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r){r.insertNode(window._dragWrap);}}});
+      // resize handle
+      let resizing=false,startX,startW;
+      handle.addEventListener('mousedown',e=>{e.preventDefault();resizing=true;startX=e.clientX;startW=img.offsetWidth;});
+      document.addEventListener('mousemove',e=>{if(!resizing)return;const nw=Math.max(80,startW+(e.clientX-startX));img.style.width=nw+'px';});
+      document.addEventListener('mouseup',()=>{resizing=false;});
+      // insert at cursor
+      const sel=window.getSelection();if(sel&&sel.rangeCount){const r=sel.getRangeAt(0);r.deleteContents();r.insertNode(wrap);}else canvas.appendChild(wrap);
+    } else {
+      const url=await sbUpload(file,'journal-media');
+      const v=document.createElement('video');v.controls=true;v.src=url||(await new Promise(res=>{const fr=new FileReader();fr.onload=e=>res(e.target.result);fr.readAsDataURL(file);}));v.style.cssText='max-width:100%;margin:8px 0;border:1px solid var(--border);display:block;';
+      const sel=window.getSelection();if(sel&&sel.rangeCount){const r=sel.getRangeAt(0);r.insertNode(v);}else canvas.appendChild(v);
+    }
+  }
+  input.value='';wSetStatus('unsaved');
+}
+
+// Preview
+function wTogglePreview(){
+  wPreviewOpen=!wPreviewOpen;
+  const canvas=document.getElementById('wr-canvas'),prev=document.getElementById('wr-preview'),btn=document.getElementById('wr-prev-btn');
+  canvas.style.display=wPreviewOpen?'none':'';prev.classList.toggle('open',wPreviewOpen);btn.classList.toggle('active',wPreviewOpen);
+  if(wPreviewOpen){
+    const en=document.getElementById('wr-title-en').value||'untitled';
+    const zh=document.getElementById('wr-title-zh').value;const cat=document.getElementById('wr-cat').value;const sub=document.getElementById('wr-subcat').value;
+    const locked=document.getElementById('wr-lock').checked;
+    document.getElementById('wr-prev-t').textContent=en+(locked?' 🔒':'');
+    document.getElementById('wr-prev-m').textContent=(zh?zh+' · ':'')+cat+(sub?' · '+sub:'');
+    document.getElementById('wr-prev-b').innerHTML=document.getElementById('wr-canvas').innerHTML;
+  }
+}
+
+// Draft
+function wSaveDraft(){
+  const en=document.getElementById('wr-title-en').value.trim();const body=document.getElementById('wr-canvas').innerHTML.trim();if(!en&&!body)return;
+  const d={id:Date.now(),title_en:en,title_zh:document.getElementById('wr-title-zh').value.trim(),body,category:document.getElementById('wr-cat').value,subcategory:document.getElementById('wr-subcat').value,saved:new Date().toISOString()};
+  wDrafts.unshift(d);if(wDrafts.length>12)wDrafts=wDrafts.slice(0,12);
+  localStorage.setItem('a23_drafts',JSON.stringify(wDrafts));wSetStatus('saved');wRenderDrafts();
+}
+function wRenderDrafts(){
+  const list=document.getElementById('wr-drafts');if(!wDrafts.length){list.innerHTML=`<div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--td)">no drafts yet</div>`;return;}
+  list.innerHTML=wDrafts.map(d=>`<div class="wr-di" onclick="wLoadDraft(${d.id})"><div class="wr-di-t">${d.title_en||'untitled'}</div><div class="wr-di-m">${d.category} · ${d.saved.slice(0,10)}</div></div>`).join('');
+}
+function wLoadDraft(id){const d=wDrafts.find(x=>x.id===id);if(!d)return;document.getElementById('wr-title-en').value=d.title_en||'';document.getElementById('wr-title-zh').value=d.title_zh||'';document.getElementById('wr-canvas').innerHTML=d.body||'';document.getElementById('wr-cat').value=d.category||'healing';document.getElementById('wr-subcat').value=d.subcategory||'';wUpdateCount();wSetStatus('saved');}
+function wClear(){if(!confirm('清除所有內容？'))return;['wr-title-en','wr-title-zh'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('wr-canvas').innerHTML='';document.getElementById('wr-lock').checked=false;wToggleLock(false);wUpdateCount();wSetStatus('unsaved');}
+
+// Publish
+async function wPublish(){
+  const en=document.getElementById('wr-title-en').value.trim();const body=document.getElementById('wr-canvas').innerHTML.trim();
+  if(!en||!body){alert('請填寫標題和內容');return;}
+  const isLocked=document.getElementById('wr-lock').checked;const pw=document.getElementById('wr-pw').value.trim();
+  if(isLocked&&!pw){alert('請設定密碼');return;}
+  const btn=document.getElementById('wr-pub-btn');btn.textContent='publishing...';btn.classList.add('publishing');btn.disabled=true;
+  const payload={title_en:en,title_zh:document.getElementById('wr-title-zh').value.trim(),category:document.getElementById('wr-cat').value,subcategory:document.getElementById('wr-subcat').value,body,is_locked:isLocked,password:isLocked?pw:null};
+  const res=await sbPost('journal',payload);
+  btn.classList.remove('publishing');btn.disabled=false;btn.textContent='✦ publish →';
+  if(Array.isArray(res)&&res[0]){wSetStatus('pub');await loadJournal();setTimeout(()=>leaveWrite(),600);}
+  else alert('發布失敗，請檢查 Supabase 設定');
+}
+wRenderDrafts();
+
+// ═══════════════════════════════════
+// GUESTBOOK
+// ═══════════════════════════════════
+function renderEntry(g){
+  const el=document.createElement('div');el.className='gentry';el.dataset.id=g.id;
+  const ds=g.created_at?g.created_at.slice(0,7).replace('-','.'):' ';
+  el.innerHTML=`<div class="geh"><span class="gen">✦ ${g.name||'anonymous'}</span><span style="display:flex;align-items:center;gap:8px"><span class="ged">${ds}</span><span onclick="deleteEntry(${g.id},this.closest('.gentry'))" style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);cursor:pointer">✕</span></span></div><div class="get">${g.message||''}</div>${g.from_where?`<div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);margin-top:3px;letter-spacing:1px">from: ${g.from_where}</div>`:''}`;
+  return el;
+}
+async function loadGuestbook(){const ge=document.getElementById('ge');[...ge.querySelectorAll('.gentry[data-id]')].forEach(e=>e.remove());const data=await sbQ('guestbook','?order=created_at.desc');if(!Array.isArray(data))return;data.forEach(g=>ge.appendChild(renderEntry(g)));}
+async function deleteEntry(id,el){if(!confirm('刪除留言？'))return;await sbDel('guestbook',id);el.remove();}
+async function submitG(){
+  const name=document.getElementById('g-name').value.trim()||'anonymous';const from_where=document.getElementById('g-from').value.trim();const message=document.getElementById('g-msg').value.trim();if(!message)return;
+  const btn=document.querySelector('.gform .fbtn');if(btn){btn.textContent='sending...';btn.disabled=true;}
+  const res=await sbPost('guestbook',{name,from_where,message});if(btn){btn.textContent='send ✦';btn.disabled=false;}
+  if(Array.isArray(res)&&res[0])document.getElementById('ge').appendChild(renderEntry(res[0]));
+  ['g-name','g-from','g-msg'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ═══════════════════════════════════
+// FRIENDS
+// ═══════════════════════════════════
+function renderFriend(f){const el=document.createElement('div');el.className='fcard';el.dataset.id=f.id;if(f.url){el.style.cursor='pointer';el.onclick=()=>window.open(f.url,'_blank');}el.innerHTML=`<div class="fav">${f.icon||'✦'}</div><span class="fn">${f.name}</span><div class="fd">${f.desc||''}</div><div onclick="event.stopPropagation();deleteFriend(${f.id},this.closest('.fcard'))" style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--td);cursor:pointer;margin-top:5px;letter-spacing:1px">✕</div>`;return el;}
+async function loadFriends(){const grid=document.getElementById('fgrid');[...grid.querySelectorAll('.fcard[data-id]')].forEach(e=>e.remove());const data=await sbQ('friends','?order=id.asc');if(!Array.isArray(data))return;const fadd=grid.querySelector('.fadd');data.forEach(f=>grid.insertBefore(renderFriend(f),fadd));}
+async function deleteFriend(id,el){if(!confirm('移除好友？'))return;await sbDel('friends',id);el.remove();}
+function openAddFriend(){openModal(`<div class="modal-title">✦ add friend · 新增好友</div><input class="fi" id="f-name" type="text" placeholder="name · 名字"><input class="fi" id="f-url" type="text" placeholder="URL · 連結"><input class="fi" id="f-desc" type="text" placeholder="description · 描述"><input class="fi" id="f-icon" type="text" placeholder="emoji icon (如 ✦ ◎ ⚔ ✿)"><div class="fbtns"><button class="fbtn" onclick="addFriend()">add ✦</button><button class="fbtn ca" onclick="closeModal()">cancel</button></div>`);}
+async function addFriend(){const name=document.getElementById('f-name').value.trim();const url=document.getElementById('f-url').value.trim();const desc=document.getElementById('f-desc').value.trim();const icon=document.getElementById('f-icon').value.trim()||'✦';if(!name)return;const res=await sbPost('friends',{name,url,desc,icon});if(Array.isArray(res)&&res[0]){const grid=document.getElementById('fgrid');grid.insertBefore(renderFriend(res[0]),grid.querySelector('.fadd'));}closeModal();}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+window.addEventListener('load',()=>{
+  loadHero();
+  loadGuestbook();
+  loadJournal();
+  loadFriends();
+  loadAllAlbums();
+  loadMedia('about','about-grid');
+  loadMedia('commission','comm-grid');
+});
+</script>
+</body>
+</html>
